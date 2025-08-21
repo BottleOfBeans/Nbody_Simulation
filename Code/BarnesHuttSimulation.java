@@ -23,13 +23,13 @@ public class BarnesHuttSimulation extends JPanel implements ActionListener {
 
     private final int SCENE = 3; //0 for a cube, 1 for a big bang, 3 for galaxy-thing
 
-    private final int FPS = 60;
+    private final int FPS = 25;
     private final float DELTA_TIME = 1.0f / FPS;
 
     private Timer timer;
 
     private ArrayList<Particle> particles;
-    private int numParts = 1000000;
+    private int numParts = 800000;
 
     private ArrayList<BufferedImage> frames = new ArrayList<>();
 
@@ -455,7 +455,7 @@ public class BarnesHuttSimulation extends JPanel implements ActionListener {
 
          public void calculateForce(Particle p) {
             final float G = 6.67430e-11f; // Scaled gravitational constant
-            final float theta = 0.5f;    // More lenient approximation
+            final float theta = 0.8f;    // More lenient approximation
         
             if (m == 0 || (parts.size() == 1 && parts.get(0) == p)) return;
         
